@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Assignment Submission Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📚 College Assignment Submission Tracker</h1>
+
+        <div class="form">
+
+            <input type="text" id="title" placeholder="Assignment Title">
+
+            <input type="text" id="subject" placeholder="Subject">
+
+            <input type="date" id="dueDate">
+
+            <select id="status">
+                <option value="Pending">Pending</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Late">Late</option>
+            </select>
+
+            <button onclick="addAssignment()">
+                ➕ Add Assignment
+            </button>
+
+        </div>
+
+        <div class="dashboard">
+
+            <div class="card submitted">
+                <h2 id="submittedCount">0</h2>
+                <p>Submitted</p>
+            </div>
+
+            <div class="card pending">
+                <h2 id="pendingCount">0</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="card late">
+                <h2 id="lateCount">0</h2>
+                <p>Late</p>
+            </div>
+
+        </div>
+
+        <div class="filter">
+
+            <select id="filter" onchange="filterAssignments()">
+                <option value="All">All Subjects</option>
+            </select>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Title</th>
+                    <th>Subject</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="assignmentList">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
